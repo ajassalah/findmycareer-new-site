@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
-const STORAGE_KEY = "findmycareer-cookie-consent";
+import { CONSENT_EVENT, CONSENT_KEY } from "@/lib/analytics";
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
-  useEffect(() => setVisible(window.localStorage.getItem(STORAGE_KEY) === null), []);
+  useEffect(() => setVisible(window.localStorage.getItem(CONSENT_KEY) === null), []);
   if (!visible) return null;
   const choose = (value: "accepted" | "declined") => {
-    window.localStorage.setItem(STORAGE_KEY, value);
+    window.localStorage.setItem(CONSENT_KEY, value);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     setVisible(false);
   };
   return (

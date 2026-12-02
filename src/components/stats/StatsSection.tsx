@@ -6,12 +6,23 @@ import { fadeUp, stagger, viewportOnce } from "@/lib/animations";
 
 const icons = [Trophy, Users, ShieldCheck, Building2];
 
-function Counter({ end, duration = 2200 }: { end: number; duration?: number }) {
-  const [v, setV] = useState(0);
+/**
+ * The real value is rendered in the server HTML (for crawlers, no-JS and screen readers).
+ * After hydration the visible digits reset and count up when scrolled into view; the animated
+ * digits are aria-hidden and the accessible text always holds the final value.
+ */
+function Counter({ end, suffix, duration = 2200 }: { end: number; suffix: string; duration?: number }) {
+  const [v, setV] = useState(end);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
   useEffect(() => {
-    if (!ref.current) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = el.getBoundingClientRect();
+    // Only animate counters that start off-screen, so nothing visibly jumps back to 0.
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    setV(0);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -30,10 +41,18 @@ function Counter({ end, duration = 2200 }: { end: number; duration?: number }) {
       },
       { threshold: 0.3 },
     );
-    io.observe(ref.current);
+    io.observe(el);
     return () => io.disconnect();
   }, [end, duration]);
-  return <span ref={ref}>{v.toLocaleString()}</span>;
+  return (
+    <>
+      <span className="sr-only">{`${end.toLocaleString("en-GB")}${suffix}`}</span>
+      <span ref={ref} aria-hidden="true">
+        {v.toLocaleString("en-GB")}
+        <span className="text-accent">{suffix}</span>
+      </span>
+    </>
+  );
 }
 
 export function StatsSection() {
@@ -63,10 +82,9 @@ export function StatsSection() {
                 whileHover={{ y: -6 }}
                 className="relative rounded-2xl p-6 lg:p-8 bg-white/5 border border-white/10 backdrop-blur-xl hover:border-accent/50 transition-colors flex flex-col items-center text-center sm:items-start sm:text-left"
               >
-                <Icon className="w-8 h-8 text-accent mb-4" />
+                <Icon className="w-8 h-8 text-accent mb-4" aria-hidden="true" />
                 <p className="text-4xl lg:text-5xl font-black">
-                  <Counter end={s.value} />
-                  <span className="text-accent">{s.suffix}</span>
+                  <Counter end={s.value} suffix={s.suffix} />
                 </p>
                 <p className="mt-2 text-sm lg:text-base text-slate-300">{s.label}</p>
               </motion.div>

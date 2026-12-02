@@ -14,6 +14,7 @@ import { PageHero } from "@/components/PageHero";
 import { fadeUp, stagger, viewportOnce } from "@/lib/animations";
 import { DESTINATIONS, SERVICES, SITE } from "@/lib/data";
 import { COUNTRIES, flagForCountry } from "@/lib/countries";
+import { trackEvent } from "@/lib/analytics";
 
 type ContactSearch = {
   interestedIn?: string;
@@ -81,6 +82,8 @@ export default function ContactPage() {
         throw new Error(data?.error || "Contact submission failed");
       }
       setStatus("success");
+      // Fires only after the server confirmed delivery. No personal data is sent to analytics.
+      trackEvent("generate_lead", { form_id: "contact" });
       formElement.reset();
     } catch (error) {
       setStatus("error");

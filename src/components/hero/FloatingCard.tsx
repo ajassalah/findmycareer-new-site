@@ -1,3 +1,4 @@
+import { TestimonialAvatar } from "@/components/testimonials/TestimonialAvatar";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GraduationCap, CheckCircle2, Star } from "lucide-react";
@@ -64,7 +65,7 @@ export function FloatingCard() {
             transition={{ duration: 0.3 }}
           >
             <div className="flex items-center gap-3">
-              <img src={activeTestimonial.avatar} alt={activeTestimonial.name} className="w-14 h-14 rounded-full ring-2 ring-accent object-cover" />
+              <TestimonialAvatar src={activeTestimonial.avatar} name={activeTestimonial.name} className="w-14 h-14 ring-2 ring-accent " />
               <div>
                 <p className="font-semibold text-[#0A1628] truncate max-w-[180px] sm:max-w-[200px]">{activeTestimonial.name}</p>
                 <p className="text-xs text-slate-500 truncate max-w-[180px] sm:max-w-[200px]">{course} · {activeTestimonial.country}</p>

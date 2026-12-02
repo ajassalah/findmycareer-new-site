@@ -1,3 +1,4 @@
+import { TestimonialAvatar } from "@/components/testimonials/TestimonialAvatar";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, X, Quote, Star } from "lucide-react";
@@ -110,7 +111,7 @@ export function TestimonialsCarousel({ hideMarquee = false }: { hideMarquee?: bo
                 <Quote className="w-6 h-6 sm:w-8 sm:h-8 text-accent/60 mb-4 shrink-0" />
                 <p className="text-slate-200 leading-relaxed flex-1 text-sm sm:text-base line-clamp-4">"{t.quote}"</p>
                 <div className="mt-6 flex items-center gap-3">
-                  <img src={t.avatar} alt={t.name} className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-accent object-cover shrink-0" />
+                  <TestimonialAvatar src={t.avatar} name={t.name} className="w-10 h-10 sm:w-12 sm:h-12 ring-2 ring-accent  shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-sm truncate">{t.name}</p>
                     <p className="text-xs text-slate-400 truncate">{t.uni} · {t.country}</p>

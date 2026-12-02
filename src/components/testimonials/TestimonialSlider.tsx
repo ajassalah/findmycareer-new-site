@@ -1,3 +1,4 @@
+import { TestimonialAvatar } from "@/components/testimonials/TestimonialAvatar";
 import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
@@ -25,7 +26,7 @@ export function TestimonialSlider() {
                     <Quote className="w-8 h-8 text-accent/60 mb-4 shrink-0" />
                     <p className="text-slate-200 leading-relaxed flex-1 text-sm sm:text-base">"{t.quote}"</p>
                     <div className="mt-6 flex items-center gap-3">
-                      <img src={t.avatar} alt={t.name} className="w-12 h-12 rounded-full ring-2 ring-accent object-cover shrink-0" />
+                      <TestimonialAvatar src={t.avatar} name={t.name} className="w-12 h-12 ring-2 ring-accent  shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-sm truncate">{t.name}</p>
                         <p className="text-xs text-slate-400 truncate">{t.uni} · {t.country}</p>

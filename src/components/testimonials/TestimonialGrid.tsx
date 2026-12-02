@@ -1,3 +1,4 @@
+import { TestimonialAvatar } from "@/components/testimonials/TestimonialAvatar";
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/data";
@@ -23,7 +24,7 @@ export function TestimonialGrid() {
               <Quote className="w-8 h-8 text-accent/40 mb-4" />
               <p className="text-muted-foreground leading-relaxed flex-1">"{t.quote}"</p>
               <div className="mt-6 flex items-center gap-3">
-                <img src={t.avatar} alt={t.name} className="w-12 h-12 rounded-full ring-2 ring-accent/30 object-cover" />
+                <TestimonialAvatar src={t.avatar} name={t.name} className="w-12 h-12 ring-2 ring-accent/30 " />
                 <div>
                   <p className="font-semibold text-sm text-foreground">{t.name}</p>
                   <p className="text-xs text-muted-foreground">{t.uni} · {t.country}</p>

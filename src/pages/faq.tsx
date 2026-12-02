@@ -4,6 +4,8 @@ import { ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { FreeConsultationCTA } from "@/components/cta/FreeConsultationCTA";
 import { fadeUp, stagger, viewportOnce } from "@/lib/animations";
+import { Seo } from "@/components/Seo";
+import { breadcrumbJsonLd, getSeo } from "@/lib/seo";
 
 
 const faqs = [
@@ -100,9 +102,25 @@ function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
   );
 }
 
+const faqSeo = getSeo("/faq");
+
 export default function FaqPage() {
   return (
     <div className="flex flex-col min-h-screen">
+      {/* FAQPage markup mirrors the visible questions exactly. Rich results are not guaranteed. */}
+      <Seo
+        title={faqSeo.title}
+        description={faqSeo.description}
+        path="/faq"
+        jsonLd={{
+          breadcrumb: breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: faqSeo.label, path: "/faq" }]),
+          faq: {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          },
+        }}
+      />
       <PageHero
         eyebrow="Support"
         title={<>Frequently Asked <span className="text-accent">Questions</span></>}

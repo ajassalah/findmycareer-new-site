@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Head from "next/head";
+import { Seo } from "@/components/Seo";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
@@ -242,6 +243,7 @@ type VisaKey = keyof typeof visaModalData;
 
 type VisaDetailPageProps = {
   data: (typeof visaModalData)[VisaKey];
+  visaKey: string;
 };
 
 export const getStaticPaths: GetStaticPaths = () => ({
@@ -259,17 +261,27 @@ export const getStaticProps: GetStaticProps<VisaDetailPageProps> = ({ params }) 
   return {
     props: {
       data: visaModalData[visaKey as VisaKey],
+      visaKey,
     },
   };
 };
 
-export default function VisaDetailPage({ data }: VisaDetailPageProps) {
+export default function VisaDetailPage({ data, visaKey }: VisaDetailPageProps) {
+  const path = `/visa-assistance/${visaKey}`;
   return (
     <>
-      <Head>
-        <title>{data.title} | Find My Career</title>
-        <meta name="description" content={data.intro} />
-      </Head>
+      <Seo
+        title={`${data.title} Guidance from Sri Lanka | Find My Career`}
+        description={data.intro.length > 160 ? `${data.intro.slice(0, 157).replace(/\s+\S*$/, "")}…` : data.intro}
+        path={path}
+        jsonLd={{
+          breadcrumb: breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Visa Assistance", path: "/visa-assistance" },
+            { name: data.title, path },
+          ]),
+        }}
+      />
       <div className="flex flex-col min-h-screen bg-background">
       <div className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
         {/* Ambient glow */}

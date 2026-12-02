@@ -34,7 +34,12 @@ export function HeroSection() {
               <span className="whitespace-normal break-words">🌍 Trusted by 10,000+ Students Since 2007</span>
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight break-words min-w-0">
+            {/* SEO: the page's single H1 carries the primary keyword; the slogan below keeps its original look. */}
+            <motion.h1 variants={fadeUp} className="text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-accent">
+              Study Abroad Consultants in Sri Lanka
+            </motion.h1>
+
+            <motion.p variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight break-words min-w-0">
               Your Dream University
               <span className="block mt-2 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent break-words whitespace-normal">
                 <TypeAnimation
@@ -50,11 +55,11 @@ export function HeroSection() {
                   cursor
                 />
               </span>
-            </motion.h1>
+            </motion.p>
 
             <motion.p variants={fadeUp} className="text-lg sm:text-xl text-slate-300 max-w-xl leading-relaxed break-words">
-              Sri Lanka's most trusted education consultancy — guiding students from dream to degree
-              with expert visa, application, and IELTS support.
+              Find My Career helps Sri Lankan students explore international education opportunities through
+              university application support, student visa guidance, scholarship assistance and IELTS preparation.
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row flex-wrap gap-3 w-full">

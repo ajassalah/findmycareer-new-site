@@ -24,3 +24,6 @@ tsconfig.tsbuildinfo
 *.njsproj
 *.sln
 *.sw?
+
+# CMS media uploads (mount a persistent volume in production)
+uploads/
