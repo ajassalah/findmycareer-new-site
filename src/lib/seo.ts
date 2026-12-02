@@ -4,6 +4,21 @@ import { SITE } from "@/lib/data";
 export const SITE_URL = "https://findmycareer.org.uk";
 export const SITE_NAME = "Find My Career";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/fmc-logo.png`;
+
+/** Site-wide target keywords (Sri Lanka + international). Blog posts replace these with their own. */
+export const SITE_KEYWORDS = [
+  "study abroad consultants Sri Lanka",
+  "education consultants Sri Lanka",
+  "international education",
+  "study abroad Sri Lanka",
+  "study abroad agencies Sri Lanka",
+  "overseas education consultants",
+  "university application support Sri Lanka",
+  "student visa services Sri Lanka",
+  "apply now study abroad",
+  "book free consultation",
+  "contact education consultant",
+].join(", ");
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 

@@ -26,6 +26,8 @@ interface PostDetail {
   publishedAt?: string | null;
   updatedAt: string | null;
   noindex: boolean;
+  /** Comma-separated focus keywords. */
+  keywords: string;
   sections?: ContentSection[];
 }
 
@@ -41,6 +43,12 @@ const CATEGORY_COLORS: Record<string, { accent: string }> = {
   "Student Visa": { accent: "#06B6D4" },
   Scholarships: { accent: "#F43F5E" },
 };
+
+/** Bundled posts carry their keywords as a "Keywords: …" text section. */
+function fallbackKeywords(sections: ContentSection[]) {
+  const line = sections.find((s) => s.type === "text" && /Keywords:/i.test(s.content ?? ""));
+  return (line?.content ?? "").replace(/<[^>]*>/g, "").replace(/^.*?Keywords:s*/i, "").trim();
+}
 
 function renderFallbackSection(section: ContentSection, idx: number) {
   switch (section.type) {
@@ -135,6 +143,7 @@ export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({ params
           publishedAt: post.publishedAt,
           updatedAt: post.modifiedAt || post.publishedAt,
           noindex: post.noindex,
+          keywords: post.keywords || fallbackKeywords(fb?.contentSections ?? []),
         },
       },
       revalidate: 300,
@@ -168,6 +177,7 @@ export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({ params
         // No genuine modification date is known for bundled posts, so none is claimed.
         updatedAt: null,
         noindex: false,
+        keywords: fallbackKeywords(fb.contentSections),
         sections: fb.contentSections,
       },
     },
@@ -202,6 +212,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
     ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
     ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
     ...(post.category ? { articleSection: post.category } : {}),
+    ...(post.keywords ? { keywords: post.keywords } : {}),
     author: person(post.authorInfo) ?? { "@id": ORG_ID },
     ...(post.reviewerInfo ? { reviewedBy: person(post.reviewerInfo) } : {}),
     publisher: { "@id": ORG_ID },
@@ -220,6 +231,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
         noindex={post.noindex}
         publishedTime={post.publishedAt}
         modifiedTime={post.updatedAt}
+        keywords={post.keywords}
         jsonLd={{
           article: articleLd,
           breadcrumb: breadcrumbJsonLd([
@@ -310,7 +322,14 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
             {/* Content: HTML from DB or Fallback structured sections */}
             <div className="blog-content prose prose-lg dark:prose-invert max-w-none">
               {post.content ? (
-                <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                <>
+                  <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                  {post.keywords && !/Keywords:/i.test(post.content) && (
+                    <p className="text-muted-foreground leading-relaxed mb-5">
+                      <em style={{ opacity: 0.6, fontSize: "0.85rem" }}>Keywords: {post.keywords}</em>
+                    </p>
+                  )}
+                </>
               ) : (
                 post.sections?.map((section, idx) => renderFallbackSection(section, idx))
               )}

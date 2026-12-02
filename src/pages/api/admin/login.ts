@@ -31,6 +31,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error("[cms] login failed", error);
-    return res.status(503).json({ error: "The CMS database is unavailable" });
+    // Only the driver's error code is exposed (e.g. ENOTFOUND, ECONNREFUSED, ER_ACCESS_DENIED_ERROR), never the message.
+    const code = (error as { code?: unknown }).code;
+    const hint = !process.env.DATABASE_URL ? "DATABASE_URL is not set" : typeof code === "string" && /^[A-Z_]+$/.test(code) ? code : "";
+    return res.status(503).json({ error: `The CMS database is unavailable${hint ? ` (${hint})` : ""}` });
   }
 }

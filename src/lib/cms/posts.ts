@@ -29,6 +29,8 @@ export const postFieldsSchema = z.object({
   metaTitle: z.string().trim().max(255).default(""),
   metaDescription: z.string().trim().max(320).default(""),
   primaryKeyword: z.string().trim().max(191).default(""),
+  /** Comma-separated focus keywords (meta keywords, schema keywords and the "Keywords:" line on the post). */
+  keywords: z.string().trim().max(500).default(""),
   authorId: z.number().int().positive().nullable().default(null),
   reviewerId: z.number().int().positive().nullable().default(null),
   noindex: z.boolean().default(false),
@@ -69,6 +71,7 @@ type PostRow = RowDataPacket & {
   meta_title: string | null;
   meta_description: string | null;
   primary_keyword: string | null;
+  keywords: string | null;
   author_id: number | null;
   reviewer_id: number | null;
   read_time: number;
@@ -95,6 +98,7 @@ function rowToFields(row: PostRow): PostFields {
     metaTitle: row.meta_title ?? "",
     metaDescription: row.meta_description ?? "",
     primaryKeyword: row.primary_keyword ?? "",
+    keywords: row.keywords ?? "",
     authorId: row.author_id,
     reviewerId: row.reviewer_id,
     noindex: Boolean(row.noindex),
@@ -128,6 +132,16 @@ function toAdmin(row: PostRow): AdminPost {
 /** Stored slugs must be unique even for empty drafts, so give untitled drafts a placeholder slug. */
 const placeholderSlug = () => `untitled-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
+/** "a, b ,, a" → "a, b" */
+export function normalizeKeywords(value: string) {
+  const seen = new Set<string>();
+  return value
+    .split(",")
+    .map((k) => k.trim())
+    .filter((k) => k && !seen.has(k.toLowerCase()) && seen.add(k.toLowerCase()))
+    .join(", ");
+}
+
 function columnsFromFields(f: PostFields) {
   const content = clean(f.content);
   return {
@@ -141,6 +155,7 @@ function columnsFromFields(f: PostFields) {
     meta_title: f.metaTitle || null,
     meta_description: f.metaDescription || null,
     primary_keyword: f.primaryKeyword || null,
+    keywords: normalizeKeywords(f.keywords) || null,
     author_id: f.authorId,
     reviewer_id: f.reviewerId,
     read_time: readTimeMinutes(content),
@@ -292,6 +307,7 @@ export type PublicPost = PublicPostSummary & {
   content: string;
   metaTitle: string;
   metaDescription: string;
+  keywords: string;
   noindex: boolean;
   author: PublicAuthor | null;
   reviewer: PublicAuthor | null;
@@ -336,6 +352,7 @@ export async function getPublishedPost(slug: string): Promise<PublicPost | null>
     content: r.content ?? "",
     metaTitle: r.meta_title || r.title,
     metaDescription: r.meta_description || r.excerpt || "",
+    keywords: r.keywords || r.primary_keyword || "",
     noindex: Boolean(r.noindex),
     author: toAuthor(authors.find((a) => a.id === r.author_id)),
     reviewer: toAuthor(authors.find((a) => a.id === r.reviewer_id)),

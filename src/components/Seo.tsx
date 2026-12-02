@@ -12,6 +12,8 @@ export type SeoProps = {
   noindex?: boolean;
   publishedTime?: string | null;
   modifiedTime?: string | null;
+  /** Comma-separated keywords for <meta name="keywords">. */
+  keywords?: string | null;
   /** JSON-LD objects keyed by id so a page can replace a default (e.g. "breadcrumb"). */
   jsonLd?: Record<string, unknown>;
 };
@@ -20,13 +22,14 @@ export type SeoProps = {
  * All SEO tags carry a `key`, so a page-level <Seo> replaces the defaults rendered in _app
  * instead of duplicating them (Next.js only de-duplicates `name` metas on its own).
  */
-export function Seo({ title, description, path, image, imageAlt, type = "website", noindex, publishedTime, modifiedTime, jsonLd }: SeoProps) {
+export function Seo({ title, description, path, image, imageAlt, type = "website", noindex, publishedTime, modifiedTime, keywords, jsonLd }: SeoProps) {
   const url = path ? canonicalUrl(path) : undefined;
   const img = absoluteUrl(image) ?? DEFAULT_OG_IMAGE;
   return (
     <Head>
       <title key="title">{title}</title>
       <meta key="description" name="description" content={description} />
+      {keywords && <meta key="keywords" name="keywords" content={keywords} />}
       <meta key="robots" name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
       {url && !noindex && <link key="canonical" rel="canonical" href={url} />}
       <meta key="og:site_name" property="og:site_name" content={SITE_NAME} />

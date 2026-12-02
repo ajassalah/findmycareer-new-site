@@ -418,6 +418,9 @@ function SeoTab({ fields, update }: { fields: PostFields; update: (p: Partial<Po
         <Field label="Primary keyword" htmlFor="f-kw" hint="One principal search intent, e.g. “study in UK from Sri Lanka”.">
           <TextInput id="f-kw" value={fields.primaryKeyword} onChange={(e) => update({ primaryKeyword: e.target.value })} />
         </Field>
+        <Field label="Keywords" htmlFor="f-kws" hint="Comma separated. Shown under the article and added to the page's keyword metadata.">
+          <TextInput id="f-kws" value={fields.keywords} placeholder="Study in UK, Student Visa, Study Abroad Consultants" onChange={(e) => update({ keywords: e.target.value })} />
+        </Field>
         <Field label="Publish date" htmlFor="f-date" hint="Leave empty to use the first publish time. Future dates schedule the post.">
           <TextInput id="f-date" type="datetime-local" value={local} onChange={(e) => update({ publishedAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
         </Field>

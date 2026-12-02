@@ -8,8 +8,9 @@ import { Footer } from "@/components/footer/Footer";
 import { Navbar } from "@/components/navbar/Navbar";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@/components/Analytics";
+import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { Seo } from "@/components/Seo";
-import { breadcrumbJsonLd, getSeo, normalizePath } from "@/lib/seo";
+import { breadcrumbJsonLd, getSeo, normalizePath, SITE_KEYWORDS } from "@/lib/seo";
 
 const ERROR_ROUTES = new Set(["/404", "/500", "/_error"]);
 
@@ -41,6 +42,7 @@ export default function App({ Component, pageProps }: AppProps) {
         description={seo.description}
         path={isError ? undefined : path}
         noindex={isError || seo.noindex}
+        keywords={isError ? undefined : SITE_KEYWORDS}
         jsonLd={
           path !== "/" && !isError && !isDynamic
             ? { breadcrumb: breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: seo.label, path }]) }
@@ -52,6 +54,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <Component {...pageProps} />
       </main>
       <Footer />
+      <WhatsAppWidget />
       <CookieConsent />
       <Analytics />
     </>

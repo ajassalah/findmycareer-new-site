@@ -96,4 +96,9 @@ export const MIGRATIONS: Migration[] = [
       ) ${TABLE_OPTS}`,
     ],
   },
+  {
+    id: 2,
+    name: "post_keywords",
+    statements: [`ALTER TABLE cms_posts ADD COLUMN keywords VARCHAR(500) NULL AFTER primary_keyword`],
+  },
 ];

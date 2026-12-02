@@ -1,10 +1,23 @@
 /**
  * Seeds the CMS with the six original blog articles (previously in prisma/seed.ts).
- * Idempotent: existing slugs are skipped. Run: npm run db:seed
+ * Idempotent: existing slugs are skipped (only missing keywords are backfilled). Run: npm run db:seed
  */
 import type { RowDataPacket } from "mysql2/promise";
-import { closePool, query } from "../src/lib/cms/db";
+import { closePool, execute, query } from "../src/lib/cms/db";
 import { createPost, publishPost } from "../src/lib/cms/posts";
+
+/** Focus keywords of the original articles (the "Keywords:" line they were published with). */
+const KEYWORDS: Record<string, string> = {
+  "innovator-founder-visa-complete-guide-2026": "Innovator Founder Visa UK, UK Startup Visa, UK Entrepreneur Visa, UK Visa for Entrepreneurs",
+  "innovator-founder-visa-business-plan": "Innovator Founder Visa Business Plan, UK Startup Visa, UK Entrepreneur Visa, Innovator Founder Visa UK",
+  "innovator-founder-visa-endorsement-explained":
+    "Innovator Founder Visa Endorsement, Innovator Founder Visa UK, UK Business Immigration Services, UK Visa for Entrepreneurs, UK Startup Visa, UK Entrepreneur Visa",
+  "best-countries-to-study-abroad-2026":
+    "Study Abroad Consultants, Study Abroad, Overseas Education Consultants, Study in UK, Study in Australia, Study in Canada, Study in Germany",
+  "student-visa-application-guide": "Student Visa Assistance, Student Visa Consultants, Student Visa Guidance, International Student Visa Support",
+  "study-abroad-scholarships-guide":
+    "Study Abroad Scholarships, Scholarship Guidance, International Student Scholarships, Scholarship Assistance Services, Study Abroad Funding",
+};
 
 const posts = [
   {
@@ -329,9 +342,27 @@ const posts = [
 async function main() {
   console.log("Seeding blog posts…");
   for (const p of posts) {
-    const existing = await query<RowDataPacket>("SELECT id FROM cms_posts WHERE slug = ?", [p.slug]);
+    const keywords = KEYWORDS[p.slug] ?? "";
+    const existing = await query<RowDataPacket & { id: number; keywords: string | null; draft: string | null }>(
+      "SELECT id, keywords, draft FROM cms_posts WHERE slug = ?",
+      [p.slug],
+    );
     if (existing.length) {
-      console.log(`- skip (exists): ${p.slug}`);
+      const row = existing[0];
+      if (!row.keywords && keywords) {
+        await execute("UPDATE cms_posts SET keywords = ?, primary_keyword = COALESCE(primary_keyword, ?) WHERE id = ?", [
+          keywords,
+          keywords.split(",")[0].trim(),
+          row.id,
+        ]);
+        if (row.draft) {
+          const draft = JSON.parse(row.draft);
+          if (!draft.keywords) await execute("UPDATE cms_posts SET draft = ? WHERE id = ?", [JSON.stringify({ ...draft, keywords }), row.id]);
+        }
+        console.log(`- keywords added: ${p.slug}`);
+      } else {
+        console.log(`- skip (exists): ${p.slug}`);
+      }
       continue;
     }
     const created = await createPost({
@@ -341,6 +372,8 @@ async function main() {
       content: p.content,
       metaTitle: p.metaTitle,
       metaDescription: p.metaDescription,
+      primaryKeyword: keywords.split(",")[0].trim(),
+      keywords,
       category: p.category,
       coverImage: p.coverImage ?? "",
       coverImageAlt: p.title,

@@ -1,45 +1,51 @@
+/**
+ * Blog images are served from public/blog-images (not bundled): these posts are read in getStaticProps,
+ * and images imported only by server code are not emitted to the browser-visible static folder.
+ */
+const blogImage = (file: string) => encodeURI(`/blog-images/${file}`);
+
 // ─── Blog 1 Images ────────────────────────────────────────────────────────────
-import heroImg from "@/assets/Blog Page/Hero Image.jfif";
-import guideImg1 from "@/assets/Blog Page/Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide.jfif";
-import guideImg2 from "@/assets/Blog Page/Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide1.jfif";
-import guideImg3 from "@/assets/Blog Page/Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide2.jfif";
-import guideImg4 from "@/assets/Blog Page/Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide3.jfif";
-import launchImg from "@/assets/Blog Page/Launch Your Innovative Business in the United Kingdom1.jfif";
+const heroImg = blogImage("Hero Image.jfif");
+const guideImg1 = blogImage("Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide.jfif");
+const guideImg2 = blogImage("Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide1.jfif");
+const guideImg3 = blogImage("Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide2.jfif");
+const guideImg4 = blogImage("Complete Guide for Entrepreneurs/Innovator Founder Visa UK – Complete Guide3.jfif");
+const launchImg = blogImage("Launch Your Innovative Business in the United Kingdom1.jfif");
 
 // ─── Blog 2 Images ────────────────────────────────────────────────────────────
-import bizPlanHero from "@/assets/Blog Page/How to Create a Winning Innovator Founder Visa Business Plan/How to Create a Winning Innovator Founder Visa Business Plan.jfif";
-import bizPlanImg1 from "@/assets/Blog Page/How to Create a Winning Innovator Founder Visa Business Plan/How to Create a Winning Innovator Founder Visa Business Plan1.jfif";
-import bizPlanImg2 from "@/assets/Blog Page/How to Create a Winning Innovator Founder Visa Business Plan/A Strong Business Plan Is the Foundation of Endorsement Success.jfif";
-import bizPlanImg3 from "@/assets/Blog Page/How to Create a Winning Innovator Founder Visa Business Plan/A Strong Business Plan Is the Foundation of Endorsement Success1.jfif";
-import bizPlanSectionImg from "@/assets/Blog Page/Business Plan Service Section.jfif";
+const bizPlanHero = blogImage("How to Create a Winning Innovator Founder Visa Business Plan/How to Create a Winning Innovator Founder Visa Business Plan.jfif");
+const bizPlanImg1 = blogImage("How to Create a Winning Innovator Founder Visa Business Plan/How to Create a Winning Innovator Founder Visa Business Plan1.jfif");
+const bizPlanImg2 = blogImage("How to Create a Winning Innovator Founder Visa Business Plan/A Strong Business Plan Is the Foundation of Endorsement Success.jfif");
+const bizPlanImg3 = blogImage("How to Create a Winning Innovator Founder Visa Business Plan/A Strong Business Plan Is the Foundation of Endorsement Success1.jfif");
+const bizPlanSectionImg = blogImage("Business Plan Service Section.jfif");
 
 // ─── Blog 3 Images ────────────────────────────────────────────────────────────
-import endorseHero from "@/assets/Blog Page/Innovator Founder Visa Endorsement Explained/Innovator Founder Visa Endorsement Explained.jfif";
-import endorseImg1 from "@/assets/Blog Page/Innovator Founder Visa Endorsement Explained/Innovator Founder Visa Endorsement Explained1.jfif";
-import endorseImg2 from "@/assets/Blog Page/Innovator Founder Visa Endorsement Explained/Innovator Founder Visa Endorsement Explained2.jfif";
-import endorseImg3 from "@/assets/Blog Page/Innovator Founder Visa Endorsement Explained/Demonstrate Innovation, Viability, and Scalability.jfif";
-import endorseImg4 from "@/assets/Blog Page/Innovator Founder Visa Endorsement Explained/Demonstrate Innovation, Viability, and Scalability1.jfif";
-import endorseSectionImg from "@/assets/Blog Page/Endorsement Support Section.jfif";
-import whyUkImg from "@/assets/Blog Page/Why Choose the UK Section.jfif";
+const endorseHero = blogImage("Innovator Founder Visa Endorsement Explained/Innovator Founder Visa Endorsement Explained.jfif");
+const endorseImg1 = blogImage("Innovator Founder Visa Endorsement Explained/Innovator Founder Visa Endorsement Explained1.jfif");
+const endorseImg2 = blogImage("Innovator Founder Visa Endorsement Explained/Innovator Founder Visa Endorsement Explained2.jfif");
+const endorseImg3 = blogImage("Innovator Founder Visa Endorsement Explained/Demonstrate Innovation, Viability, and Scalability.jfif");
+const endorseImg4 = blogImage("Innovator Founder Visa Endorsement Explained/Demonstrate Innovation, Viability, and Scalability1.jfif");
+const endorseSectionImg = blogImage("Endorsement Support Section.jfif");
+const whyUkImg = blogImage("Why Choose the UK Section.jfif");
 
 // ─── Blog 4 Images ────────────────────────────────────────────────────────────
-import studyAbroadHero from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 2026.jfif";
-import studyAbroadImg1 from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20261.jfif";
-import studyAbroadImg2 from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20262.jfif";
-import studyAbroadImg3 from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20263.jfif";
-import studyAbroadImg4 from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20264.jfif";
-import studyAbroadImg5 from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20265.jfif";
-import studyAbroadImg6 from "@/assets/Blog Page/Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20266.jfif";
+const studyAbroadHero = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 2026.jfif");
+const studyAbroadImg1 = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20261.jfif");
+const studyAbroadImg2 = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20262.jfif");
+const studyAbroadImg3 = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20263.jfif");
+const studyAbroadImg4 = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20264.jfif");
+const studyAbroadImg5 = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20265.jfif");
+const studyAbroadImg6 = blogImage("Best Countries to Study Abroad in 2026/Best Countries to Study Abroad in 20266.jfif");
 
 // ─── Blog 5 Images ────────────────────────────────────────────────────────────
-import studentVisaHero from "@/assets/Blog Page/Student Visa Application Guide/Student Visa Application Guide.jfif";
-import studentVisaImg1 from "@/assets/Blog Page/Student Visa Application Guide/Student Visa Application Guide1.jfif";
-import studentVisaImg2 from "@/assets/Blog Page/Student Visa Application Guide/Student Visa Application Guide2.jfif";
+const studentVisaHero = blogImage("Student Visa Application Guide/Student Visa Application Guide.jfif");
+const studentVisaImg1 = blogImage("Student Visa Application Guide/Student Visa Application Guide1.jfif");
+const studentVisaImg2 = blogImage("Student Visa Application Guide/Student Visa Application Guide2.jfif");
 
 // ─── Blog 6 Images ────────────────────────────────────────────────────────────
-import scholarshipHero from "@/assets/Blog Page/Study Abroad Scholarships/Study Abroad Scholarships.jfif";
-import scholarshipImg1 from "@/assets/Blog Page/Study Abroad Scholarships/Study Abroad Scholarships1.jfif";
-import scholarshipImg2 from "@/assets/Blog Page/Study Abroad Scholarships/Study Abroad Scholarships2.jfif";
+const scholarshipHero = blogImage("Study Abroad Scholarships/Study Abroad Scholarships.jfif");
+const scholarshipImg1 = blogImage("Study Abroad Scholarships/Study Abroad Scholarships1.jfif");
+const scholarshipImg2 = blogImage("Study Abroad Scholarships/Study Abroad Scholarships2.jfif");
 
 export interface Blog {
   id: string;
