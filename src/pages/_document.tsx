@@ -6,6 +6,16 @@ export default function Document() {
     <Html lang="en" data-scroll-behavior="smooth">
       <Head>
         <link rel="icon" href="/favicon.ico" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6FBCGBT" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Plus Jakarta Sans tops out at weight 800; the unused Inter family was removed to save a download. */}
