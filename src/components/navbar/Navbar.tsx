@@ -92,7 +92,7 @@ export function Navbar() {
         </Link>
 
         {/* ─── Desktop Nav ─────────────────────────────────────────────── */}
-        <nav className="hidden lg:flex items-center gap-0.5">
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary navigation">
           {NAV_LINKS.map((l) => {
             const active = pathname === l.to || (l.subItems?.some((s) => pathname === s.to));
             const hasSub = !!l.subItems?.length;
@@ -108,6 +108,8 @@ export function Navbar() {
                 {l.to ? (
                   <Link
                     href={l.to}
+                    aria-haspopup={hasSub ? "true" : undefined}
+                    aria-expanded={hasSub ? isOpen : undefined}
                     className={cn(
                       "relative px-3.5 py-2 text-sm font-semibold transition-colors rounded-lg flex items-center gap-1.5",
                       isSolid ? "text-foreground" : "text-white",
@@ -255,16 +257,35 @@ export function Navbar() {
                   >
                     {hasSub ? (
                       <div className="rounded-xl overflow-hidden">
-                        <button
+                        <div
+                          className={cn(
+                            "flex items-center rounded-xl text-foreground font-bold text-base hover:bg-muted hover:text-accent transition-colors",
+                            isActive && "text-accent",
+                          )}
+                        >
+                          {l.to ? (
+                            <Link
+                              href={l.to}
+                              onClick={() => setOpen(false)}
+                              className="min-w-0 flex-1 px-4 py-3.5"
+                            >
+                              {l.label}
+                            </Link>
+                          ) : (
+                            <span className="min-w-0 flex-1 px-4 py-3.5">{l.label}</span>
+                          )}
+                          <button
+                            type="button"
+                            aria-label={`Show ${l.label} pages`}
+                            aria-expanded={openDropdown === l.label}
+                            aria-controls={`mobile-nav-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                           onClick={() =>
                             setOpenDropdown(openDropdown === l.label ? null : l.label)
                           }
                           className={cn(
-                            "w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-foreground font-bold text-base hover:bg-muted hover:text-accent transition-colors",
-                            isActive && "text-accent",
+                            "flex shrink-0 items-center self-stretch px-4 hover:bg-muted/70 transition-colors",
                           )}
                         >
-                          {l.label}
                           <ChevronDown
                             className={cn(
                               "w-4 h-4 transition-transform duration-200",
@@ -272,9 +293,11 @@ export function Navbar() {
                             )}
                           />
                         </button>
+                        </div>
                         <AnimatePresence>
                           {openDropdown === l.label && (
                             <motion.div
+                              id={`mobile-nav-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                               initial={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
                               animate={shouldReduceMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }}
                               exit={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}

@@ -28,6 +28,7 @@ export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { 
     label: "About", 
+    to: "/about",
     subItems: [
       { label: "About Us", to: "/about" },
       { label: "Why Choose Us", to: "/why-choose-us" },
@@ -49,6 +50,7 @@ export const NAV_LINKS = [
   },
   { 
     label: "Destinations", 
+    to: "/destinations",
     subItems: [
       { label: "United Kingdom", to: "/study-in-uk" },
       { label: "Australia", to: "/study-in-australia" },

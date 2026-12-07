@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/PageHero";
 import { FreeConsultationCTA } from "@/components/cta/FreeConsultationCTA";
+import { DestinationsSection } from "@/components/destinations/DestinationsSection";
 
 export default function DestinationsPage() {
   return (
@@ -11,8 +12,9 @@ export default function DestinationsPage() {
             Where will your <span className="text-accent">journey</span> take you?
           </>
         }
-        subtitle="Select a destination from the dropdown above to explore."
+        subtitle="Compare popular study destinations and explore the university, visa and application support available for each one."
       />
+      <DestinationsSection />
       <FreeConsultationCTA />
     </>
   );

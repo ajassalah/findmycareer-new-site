@@ -322,11 +322,11 @@ const posts = [
 </ul>
 <h2>Benefits of Scholarships</h2>
 <ul>
-  <li>✓ Reduced tuition costs</li>
-  <li>✓ Lower financial burden</li>
-  <li>✓ Increased access to top universities</li>
-  <li>✓ Enhanced academic recognition</li>
-  <li>✓ Improved career opportunities</li>
+  <li>Reduced tuition costs</li>
+  <li>Lower financial burden</li>
+  <li>Increased access to top universities</li>
+  <li>Enhanced academic recognition</li>
+  <li>Improved career opportunities</li>
 </ul>
 <h2>Conclusion</h2>
 <p>Scholarships can make international education more affordable and accessible. With expert support and a strategic approach, students can maximize their chances of receiving valuable financial assistance.</p>`,

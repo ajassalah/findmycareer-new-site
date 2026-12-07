@@ -347,7 +347,7 @@ export default function BlogPostPage({ post }: BlogPostPageProps) {
                 <h4 className="text-lg font-bold text-foreground mb-1">
                   Ready to start your journey?
                 </h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-foreground">
                   Book a consultation with our immigration experts today.
                 </p>
               </div>

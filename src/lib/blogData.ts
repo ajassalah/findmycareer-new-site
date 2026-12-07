@@ -317,10 +317,10 @@ export const blogs: Blog[] = [
       { type: "text", content: "We help students:" },
       { type: "list", items: ["Identify scholarship opportunities", "Review applications", "Improve personal statements", "Prepare supporting documents", "Meet important deadlines"] },
       { type: "heading", level: 2, content: "Benefits of Scholarships" },
-      { type: "list", items: ["✓ Reduced tuition costs", "✓ Lower financial burden", "✓ Increased access to top universities", "✓ Enhanced academic recognition", "✓ Improved career opportunities"] },
+      { type: "list", items: ["Reduced tuition costs", "Lower financial burden", "Increased access to top universities", "Enhanced academic recognition", "Improved career opportunities"] },
       { type: "heading", level: 2, content: "Conclusion" },
       { type: "text", content: "Scholarships can make international education more affordable and accessible. With expert support and a strategic approach, students can maximize their chances of receiving valuable financial assistance." },
-      { type: "text", content: "<em style=\"opacity:0.6;font-size:0.85rem;\">Keywords: Study Abroad Scholarships, Scholarship Guidance, International Student Scholarships, Scholarship Assistance Services, Study Abroad Funding</em>" },
+      
     ],
     category: "Scholarships",
     author: "Find My Career Experts",

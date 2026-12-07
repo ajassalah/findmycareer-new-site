@@ -4,6 +4,9 @@ import { SITE } from "@/lib/data";
 export const SITE_URL = "https://findmycareer.org.uk";
 export const SITE_NAME = "Find My Career";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/fmc-logo.png`;
+export const DEFAULT_OG_IMAGE_ALT = "Find My Career logo";
+export const DEFAULT_OG_IMAGE_WIDTH = 4681;
+export const DEFAULT_OG_IMAGE_HEIGHT = 2445;
 
 /** Site-wide target keywords (Sri Lanka + international). Blog posts replace these with their own. */
 export const SITE_KEYWORDS = [
@@ -236,13 +239,14 @@ export function siteJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "EducationalOrganization",
         "@id": ORG_ID,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         logo: { "@type": "ImageObject", url: DEFAULT_OG_IMAGE },
         description: "International education consultancy providing university application, student visa, IELTS and scholarship guidance.",
         email: SITE.email,
+        telephone: SITE.phone.replace(/\s/g, ""),
         sameAs: SOCIAL_PROFILES,
         address: [
           { "@type": "PostalAddress", streetAddress: "No. 18, Beltona Lane", addressLocality: "Colombo 04", addressCountry: "LK" },

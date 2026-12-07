@@ -26,4 +26,4 @@ tsconfig.tsbuildinfo
 *.sw?
 
 # CMS media uploads (mount a persistent volume in production)
-uploads/
+/uploads/
