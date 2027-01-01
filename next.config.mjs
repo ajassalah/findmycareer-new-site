@@ -36,6 +36,7 @@ const nextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // .jfif is JPEG, but it is served as application/octet-stream by default.
       { source: "/blog-images/:path*", headers: [{ key: "Content-Type", value: "image/jpeg" }] },
+      { source: "/_next/static/media/:filename.jfif", headers: [{ key: "Content-Type", value: "image/jpeg" }] },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
       { source: "/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },

@@ -7,6 +7,7 @@ const DIAL_CODES: Record<string, string> = {
 const regionNames = new Intl.DisplayNames(["en-US"], { type: "region" });
 const COUNTRY_NAME_OVERRIDES: Record<string, string> = {
   FK: "Falkland Islands (Islas Malvinas)",
+  HK: "Hong Kong",
 };
 
 export const COUNTRIES = COUNTRY_CODES
